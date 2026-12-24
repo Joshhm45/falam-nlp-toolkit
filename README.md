@@ -35,21 +35,16 @@ All results use 5-fold stratified cross-validation.
 
 ## Visualizations
 
-### Stop words
+**Which method finds stop words best?**
 ![Method comparison](reports/method_comparison.png)
 
+**Why it works:** stop words combine with many more different words than their frequency suggests.
 ![Neighbor diversity](reports/figures/neighbors.png)
 
-![Word map](reports/figures/word_map.png)
-
-### Topic classifier
-![Confusion matrix](reports/figures/confusion.png)
-
+**What the topic classifier learned:** the top 10 words for each topic.
 ![Top words per topic](reports/figures/topic_words.png)
 
-![Predicted topics by website](reports/figures/unlabeled_topics.png)
-
-Interactive versions of these charts are in `reports/viz_*.html`.
+Interactive versions of the charts are in `reports/viz_*.html`.
 
 ## Project structure
 ```
