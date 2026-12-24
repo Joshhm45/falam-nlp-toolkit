@@ -3,6 +3,7 @@
 The first stop word list and topic classifier for **Falam Chin**, a low-resource language from Chin State, Myanmar.
 
 🔗 **Live demo:** [https://falamnlptoolkit.streamlit.app]
+🤗 **Stop word list on Hugging Face:** https://huggingface.co/datasets/joshfr/falam-stopwords
 
 ## Why
 Falam Chin has almost no NLP tools. Stop words (words like *ih*, *a*, *cu*) carry little meaning, but they make up a large part of every text. This project finds them with data and machine learning, checks them with native speakers, and shows what they do for a real task: news topic classification.
