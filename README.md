@@ -33,8 +33,23 @@ All results use 5-fold stratified cross-validation.
 - Topic classifier (chin / myanmar / world / religion, 693 articles): **~91% macro-F1**. Removing stop words gives a small gain and halves the text size.
 - Pitfall found: pandas reads the Falam word **"nan"** as a missing value.
 
-## Screenshots
+## Visualizations
+
+### Stop words
 ![Method comparison](reports/method_comparison.png)
+
+![Neighbor diversity](reports/figures/neighbors.png)
+
+![Word map](reports/figures/word_map.png)
+
+### Topic classifier
+![Confusion matrix](reports/figures/confusion.png)
+
+![Top words per topic](reports/figures/topic_words.png)
+
+![Predicted topics by website](reports/figures/unlabeled_topics.png)
+
+Interactive versions of these charts are in `reports/viz_*.html`.
 
 ## Project structure
 ```
