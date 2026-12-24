@@ -1,0 +1,100 @@
+a,stop word
+an,stop word
+in,stop word
+ih,stop word 
+cu,stop word 
+si,no
+ah,no
+le,Stop word 
+lo,Stop word 
+kan,Stop word 
+mi,No
+ding,stop word 
+pawl,stop word 
+ka,stop word 
+ti,stop word 
+hi,Stop word 
+thei,No
+na,No
+um,No
+cun,Stop word 
+pathian,No
+thu,Stop word 
+aw,Stop word 
+rak,stop word 
+khal,Stop word 
+nan,stop word 
+nei,No
+ruangah,stop word 
+thawn,Stop word 
+ram,No
+tuah,Stop word 
+ihsin,Stop word 
+tiah,Stop word 
+nak,Stop word 
+sim,Stop word 
+pakhat,No
+asi,No
+zo,No
+tikah,Stop word 
+hnenah,Stop word 
+dingin,No
+tu,Stop word 
+kum,No
+cule,Stop word 
+lai,Stop word 
+mipi,No
+maw,Stop word 
+zet,Stop word 
+theih,No
+lam,Stop word 
+duh,No
+dingah,Stop word 
+hrangah,Stop word 
+ahcun,Stop word 
+sungah,Stop word 
+ralkap,No
+kha,Stop word 
+ve,Stop word 
+ni,No
+sung,Stop word 
+thil,No
+asinan,No
+hmuahhmuah,stop word 
+hmun,No
+pa,No
+sawn,Stop word 
+amah,No
+khrih,No
+vekin,Stop word 
+timi,Stop word 
+leitlun,No
+pek,Stop word 
+hman,Stop word 
+lawng,Stop word 
+thinlung,No
+tla,Stop word 
+chin,No
+i,Stop word 
+rero,Stop word 
+hrang,Stop word 
+inn,No
+loin,Stop word 
+tampi,No
+feh,No
+pawlin,Stop word 
+thleng,No
+khua,No
+hmu,No
+pe,No
+awknak,Stop word 
+miphun,No
+parah,No
+hai,No
+suak,No
+ra,No
+minung,No
+bawipa,No
+thlarau,No
+nun,Stop word 
+ko,No
