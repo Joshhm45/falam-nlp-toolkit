@@ -1,0 +1,9 @@
+-r requirements.txt
+gensim
+plotly
+matplotlib
+pypdf
+transformers==5.24.1
+datasets==5.0.1
+accelerate==1.16.0
+torch==2.14.1

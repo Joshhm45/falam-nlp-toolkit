@@ -34,6 +34,21 @@ The logistic regression results use shuffled 5-fold stratified cross-validation.
 - Topic classifier (chin / myanmar / world / religion, 693 articles): **~91% macro-F1** (90.6% ± 2.7 over 25 repeated runs). Removing stop words gives a small gain (about 1 point, within the run-to-run spread) and removes 44% of the words the model reads.
 - Pitfall found: pandas reads the Falam word **"nan"** as a missing value.
 
+## Does a big transformer do better?
+I fine-tuned **XLM-R** (`xlm-roberta-base`, ~280M parameters) on the same 693 articles and the same 5 folds as the TF-IDF model (Google Colab, T4 GPU).
+
+| Model | All words | My stop list |
+|---|---|---|
+| **TF-IDF + logistic regression** | **89.5%** ± 2.7 | **91.2%** ± 2.4 |
+| XLM-R (fine-tuned) | 70.4% ± 4.8 | 72.3% ± 4.6 |
+
+*macro-F1, shuffled 5-fold stratified cross-validation*
+
+- The simple model wins by about **19 points** and is twice as stable.
+- XLM-R wasn't trained on Falam. It splits each word into **1.85 pieces** on average, and it breaks the letter **ṭ** off its word (*ṭha* → `ṭ` + `ha`).
+- With a 256-piece limit, XLM-R only reads the first ~140 words of each article. TF-IDF reads every word.
+- Removing stop words doesn't reliably help XLM-R: it does better in only 2 of 5 folds.
+
 ## Visualizations
 
 **Which method finds stop words best?**
@@ -45,12 +60,15 @@ The logistic regression results use shuffled 5-fold stratified cross-validation.
 **What the topic classifier learned:** the top 10 words for each topic.
 ![Top words per topic](reports/figures/topic_words.png)
 
+**Simple beats big:** TF-IDF vs. fine-tuned XLM-R on Falam topic classification.
+![TF-IDF vs. XLM-R](reports/figures/model_comparison.png)
+
 Interactive versions of the charts are in `reports/viz_*.html`.
 
 ## Project structure
 ```
 src/        cleaning scripts + Streamlit app
-notebooks/  01 explore · 02 stop words · 03 topic classifier
+notebooks/  01 explore · 02 stop words · 03 topic classifier · 04 XLM-R (Colab GPU)
 reports/    stop word list, results, charts
 ```
 
@@ -62,10 +80,13 @@ pip install -r requirements.txt
 streamlit run src/app.py
 ```
 
+To re-run the notebooks: `pip install -r requirements-dev.txt`. Notebook 04 needs a GPU (it was run on Google Colab).
+
 ## Limitations
 - Only 100 gold-labeled words
 - Topic labels come from website URLs (weak labels), and Chin vs. Myanmar news overlap
 - fastText neighbors reflect spelling more than meaning on a corpus this small
+- XLM-R was trained with one setup only (4 epochs, 256 pieces, no tuning), so a tuned or longer-input transformer might close part of the gap
 
 ## Author
 Joshua Vanbawihumhim, native Falam speaker, student of AI Programming & Data Analytics. [https://www.linkedin.com/in/joshua-vanbawihumhim-142750443/]
