@@ -21,17 +21,17 @@ Falam Chin has almost no NLP tools. Stop words (words like *ih*, *a*, *cu*) carr
 | Entropy cutoff | 58% |
 | Logistic regression, frequency features | 61% |
 | + neighbor diversity features | 72% |
-| fastText embeddings | 77% |
-| **Features + embeddings** | **81%** |
+| fastText embeddings | 76% |
+| **Features + embeddings** | **80%** |
 
-All results use 5-fold stratified cross-validation.
+The logistic regression results use shuffled 5-fold stratified cross-validation. The two cutoff methods were tuned and scored on the same 100 words, so their numbers are slightly optimistic.
 
 ## Key findings
-- **74 stop words make up 44% of all Falam text.**
+- **74 stop words make up 44% of all words** in the 693 labeled news articles.
 - Native speakers agree only moderately on stop words (Cohen's κ = 0.40–0.51), so the task is hard even for humans.
 - The strongest signal: stop words appear next to **many different words** for how frequent they are.
 - The model found new stop words nobody had labeled, such as *dingih*, *sungih* and *hrangih* (forms with suffixes).
-- Topic classifier (chin / myanmar / world / religion, 693 articles): **~91% macro-F1**. Removing stop words gives a small gain and halves the text size.
+- Topic classifier (chin / myanmar / world / religion, 693 articles): **~91% macro-F1** (90.6% ± 2.7 over 25 repeated runs). Removing stop words gives a small gain (about 1 point, within the run-to-run spread) and removes 44% of the words the model reads.
 - Pitfall found: pandas reads the Falam word **"nan"** as a missing value.
 
 ## Visualizations
