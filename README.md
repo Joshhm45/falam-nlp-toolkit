@@ -21,10 +21,10 @@ Falam Chin has almost no NLP tools. Stop words (words like *ih*, *a*, *cu*) carr
 | Entropy cutoff | 58% |
 | Logistic regression, frequency features | 61% |
 | + neighbor diversity features | 72% |
-| fastText embeddings | 76% |
-| **Features + embeddings** | **80%** |
+| fastText embeddings | 79% |
+| **Features + embeddings** | **84%** |
 
-The logistic regression results use shuffled 5-fold stratified cross-validation. The two cutoff methods were tuned and scored on the same 100 words, so their numbers are slightly optimistic.
+The logistic regression results use shuffled 5-fold stratified cross-validation. The two cutoff methods were tuned and scored on the same 100 words, so their numbers are slightly optimistic. fastText is trained with one worker thread, so the numbers are exactly reproducible. Earlier multi-threaded runs gave 74–76% and 77–80%, so the embedding results move by a few points with the random start.
 
 ## Key findings
 - **74 stop words make up 44% of all words** in the 693 labeled news articles.
