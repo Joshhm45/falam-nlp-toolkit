@@ -35,6 +35,11 @@ def english_share(text):
     return english / max(len(words), 1)
 
 
+def is_falam(d):
+    burmese = sum("\u1000" <= c <= "\u109f" for c in d["text"])
+    return english_share(d["text"]) < 0.10 and burmese < 0.10 * len(d["text"])
+
+
 # 1) load + clean lines
 docs = []
 for path in sorted(RAW.glob("*.jsonl.gz")):
@@ -46,10 +51,6 @@ for path in sorted(RAW.glob("*.jsonl.gz")):
 print("loaded:", len(docs))
 
 # 2) drop documents that are mostly English or Burmese
-def is_falam(d):
-    burmese = sum("\u1000" <= c <= "\u109f" for c in d["text"])
-    return english_share(d["text"]) < 0.10 and burmese < 0.10 * len(d["text"])
-
 docs = [d for d in docs if is_falam(d)]
 print("after language filter:", len(docs))
 

@@ -40,14 +40,15 @@ I fine-tuned **XLM-R** (`xlm-roberta-base`, ~280M parameters) on the same 693 ar
 | Model | All words | My stop list |
 |---|---|---|
 | **TF-IDF + logistic regression** | **89.5%** ± 2.7 | **91.2%** ± 2.4 |
-| XLM-R (fine-tuned) | 70.4% ± 4.8 | 72.3% ± 4.6 |
+| XLM-R (fine-tuned) | 69.8% ± 3.3 | 68.6% ± 7.6 |
 
 *macro-F1, shuffled 5-fold stratified cross-validation*
 
-- The simple model wins by about **19 points** and is twice as stable.
+- The simple model wins by about **20 points** and varies less between folds.
 - XLM-R wasn't trained on Falam. It splits each word into **1.85 pieces** on average, and it breaks the letter **ṭ** off its word (*ṭha* → `ṭ` + `ha`).
 - With a 256-piece limit, XLM-R only reads the first ~140 words of each article. TF-IDF reads every word.
-- Removing stop words doesn't reliably help XLM-R: it does better in only 2 of 5 folds.
+- Removing stop words doesn't reliably help XLM-R: it does better in only 2 of 5 folds, and the average even drops slightly.
+- GPU training isn't fully repeatable: an earlier run of the same code gave 70.4% / 72.3%. Even the direction of the stop word effect changed between runs, so there is no reliable effect for XLM-R.
 
 ## Visualizations
 

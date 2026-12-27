@@ -2,6 +2,8 @@ from pathlib import Path
 import zipfile
 import xml.etree.ElementTree as ET
 
+from pypdf import PdfReader
+
 RAW = Path("data/raw/bible")
 OUT = Path("data/interim")
 
@@ -23,8 +25,6 @@ for path in sorted(RAW.glob("*.docx")):
     print(f"{path.name}: {len(lines)} lines")
 
 # Pslams pdf
-from pypdf import PdfReader
-
 reader = PdfReader(RAW / "19_PSA.pdf")
 pages = [page.extract_text() or "" for page in reader.pages]   # text of every page
 (OUT / "Psalms.txt").write_text("\n".join(pages), encoding="utf-8")
