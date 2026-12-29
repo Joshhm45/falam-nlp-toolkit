@@ -90,4 +90,4 @@ To re-run the notebooks: `pip install -r requirements-dev.txt`. Notebook 04 need
 - XLM-R was trained with one setup only (4 epochs, 256 pieces, no tuning), so a tuned or longer-input transformer might close part of the gap
 
 ## Author
-Joshua Vanbawihumhim, native Falam speaker, student of AI Programming & Data Analytics. [https://www.linkedin.com/in/joshua-vanbawihumhim-142750443/]
+Joshua Vanbawihumhim, native Falam speaker, student of AI Programming & Data Analytics. [https://www.linkedin.com/in/joshua-vanbawihumhim/]
